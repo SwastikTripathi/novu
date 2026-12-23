@@ -309,7 +309,8 @@ function formatSize(bytes: number | undefined): string | null {
     return `${bytes} B`;
   }
 
-  if (bytes < 1024 * 1024) {
+  // Compared after rounding, so 1,048,575 bytes reads "1.0 MB" instead of "1024 KB".
+  if (Math.round(bytes / 1024) < 1024) {
     return `${Math.round(bytes / 1024)} KB`;
   }
 

@@ -83,7 +83,8 @@ function formatFileSize(bytes: number): string {
   if (bytes < 1024) {
     return `${bytes} B`;
   }
-  if (bytes < 1024 * 1024) {
+  // Compared after rounding, so 1,048,575 bytes reads "1.0 MB" instead of "1024.0 KB".
+  if (Number((bytes / 1024).toFixed(1)) < 1024) {
     return `${(bytes / 1024).toFixed(1)} KB`;
   }
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;

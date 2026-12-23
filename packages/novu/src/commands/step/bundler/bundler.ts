@@ -24,7 +24,8 @@ export async function bundleRelease(
 export function formatBundleSize(size: number): string {
   if (size < 1024) {
     return `${size} B`;
-  } else if (size < 1024 * 1024) {
+  } else if (Number((size / 1024).toFixed(2)) < 1024) {
+    // Compared after rounding, so 1,048,575 bytes reads "1.00 MB" instead of "1024.00 KB".
     return `${(size / 1024).toFixed(2)} KB`;
   } else {
     return `${(size / 1024 / 1024).toFixed(2)} MB`;

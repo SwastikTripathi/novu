@@ -3,7 +3,7 @@ import * as os from 'os';
 import * as path from 'path';
 import { afterEach, describe, expect, it } from 'vitest';
 import type { DiscoveredStep } from '../types';
-import { bundleRelease } from './bundler';
+import { bundleRelease, formatBundleSize } from './bundler';
 
 describe('bundleRelease', () => {
   let tempDir = '';
@@ -109,5 +109,15 @@ export default async function () {
       expect(message).toContain('Unresolved imports');
       expect(message).toContain('aliases field');
     }
+  });
+});
+
+describe('formatBundleSize', () => {
+  it('moves to MB when the KB value rounds up to 1024', () => {
+    expect(formatBundleSize(1023)).toBe('1023 B');
+    expect(formatBundleSize(1536)).toBe('1.50 KB');
+    expect(formatBundleSize(1048570)).toBe('1023.99 KB');
+    expect(formatBundleSize(1048575)).toBe('1.00 MB');
+    expect(formatBundleSize(3 * 1024 * 1024)).toBe('3.00 MB');
   });
 });
